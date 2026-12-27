@@ -1,5 +1,86 @@
+# ==============================
+# Environment Variables
+# ==============================
 .env
+.env.*
+!.env.example
+
+# ==============================
+# Virtual Environment
+# ==============================
 .venv/
+venv/
+env/
+
+# ==============================
+# IDE & Editors
+# ==============================
 .idea/
-media/
+.vscode/
+*.swp
+*.swo
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+.Python
+
+# ==============================
+# Django
+# ==============================
+*.log
+local_settings.py
 db.sqlite3
+*.sqlite3
+media/
+staticfiles/
+
+# ==============================
+# Testing & Coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ==============================
+# Build & Distribution
+# ==============================
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==============================
+# Type Checking & Linters
+# ==============================
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Temporary Files
+# ==============================
+*.tmp
+*.bak
+*.orig
+*.old
