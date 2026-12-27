@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="row gy-3">
+        <div class="col">
+            <a href="{% url 'home:home' %}" class="btn btn-success">all</a>
+        </div>
+
+        {% for category in categories %}
+            <div class="col">
+                <div class="btn-group">
+                    <a href="{{ category.get_absolute_url }}" class="btn btn-primary">{{ category.name }}</a>
+                    <button
+                            type="button"
+                            class="btn btn-primary dropdown-toggle dropdown-toggle-split"
+                            data-bs-toggle="dropdown"
+                    >
+                        <span class="visually-hidden">Toggle DropDown</span>
+                    </button>
+
+                    <div class="dropdown-menu">
+                        {% for sub in category.scategory.all %}
+                            <a href="{{ sub.get_absolute_url }}" class="dropdown-item">{{ sub.name }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if q %}
+        <h2 class="display-2 mt-3">The results for {{ q }}</h2>
+    {% endif %}
+
+    {% if page_obj %}
+        <div class="row gy-4 mt-3">
+            {% for product in page_obj %}
+                <div class="col-md-3 d-flex justify-content-center align-items-center">
+                    <div class="card d-flex justify-content-center align-items-center p-3">
+
+                        {% if product.image %}
+                            <img
+                                    class="card-img-top img-fluid"
+                                    src="{{ product.image.url }}"
+                                    alt="Card Image"
+                                    style="max-width: 150px"
+                            />
+                        {% else %}
+                            <div
+                                    style="width: 300px; height: 175px"
+                                    class="d-flex justify-content-center align-items-center"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="gray"
+                                     class="bi bi-image" viewBox="0 0 16 16">
+                                    <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/>
+                                    <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z"/>
+                                </svg>
+                            </div>
+                        {% endif %}
+
+                        <div class="card-body">
+                            <h4 class="card-title">{{ product.name }}</h4>
+                            <p class="card-text">{{ product.description|truncatechars:10 }}</p>
+                            <p class="card-text">price: {{ product.price }}</p>
+                            <a href="{% url 'home:product_detail' product.slug %}" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?q={{ q|urlencode }}&page={{ page_obj.previous_page_number }}">
+                            &lt;
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% for page in pages %}
+                    <li class="page-item {% if page == page_obj.number %}active{% endif %} {% if page == '…' %}disabled{% endif %}">
+
+                        {% if page == '…' %}
+                            <span class="page-link">...</span>
+                        {% else %}
+                            <a class="page-link" href="?q={{ q|urlencode }}&page={{ page }}">
+                                {{ page }}
+                            </a>
+                        {% endif %}
+
+                    </li>
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?q={{ q|urlencode }}&page={{ page_obj.next_page_number }}">
+                            &gt;
+                        </a>
+                    </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+
+    {% else %}
+        <div class="mt-5 d-flex justify-content-center flex-column align-items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" fill="currentColor" class="bi bi-cart-x"
+                 viewBox="0 0 16 16">
+                <path d="M7.354 5.646a.5.5 0 1 0-.708.708L7.793 7.5 6.646 8.646a.5.5 0 1 0 .708.708L8.5 8.207l1.146 1.147a.5.5 0 0 0 .708-.708L9.207 7.5l1.147-1.146a.5.5 0 0 0-.708-.708L8.5 6.793z"/>
+                <path d="M.5 1a.5.5 0 0 0 0 1h1.11l.401 1.607 1.498 7.985A.5.5 0 0 0 4 12h1a2 2 0 1 0 0 4 2 2 0 0 0 0-4h7a2 2 0 1 0 0 4 2 2 0 0 0 0-4h1a.5.5 0 0 0 .491-.408l1.5-8A.5.5 0 0 0 14.5 3H2.89l-.405-1.621A.5.5 0 0 0 2 1zm3.915 10L3.102 4h10.796l-1.313 7zM6 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0m7 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+            </svg>
+            <h2 class="display-2 mt-3">
+                No products
+                {% if q %}
+                    for
+                    <ins>{{ q }}</ins>
+                {% endif %}
+            </h2>
+        </div>
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+  <h3>Checkout</h3>
+  <p>Total: {{ order.get_total_price }}</p>
+  <form method="post" class="d-flex" action="{% url 'orders:apply' order.id %}">
+        {% csrf_token %}
+        <div class="btn-group border d-flex justify-content-center align-items-center" style="width: 175px">
+            <div style="height: 100%; width: 50%; position: relative;"
+                 class="d-flex justify-content-center align-items-center">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="btn btn-sm btn-success" style="height: 100%; width: 50%">Confirm</button>
+        </div>
+    </form>
+  <a href="#" class="btn btn-primary mt-3">Pay</a>
+{% endblock %}

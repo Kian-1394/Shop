@@ -1,0 +1,219 @@
+<nav class="navbar navbar-expand navbar-dark bg-primary sticky-bottom"
+     aria-label="Bottom navigation">
+
+    <div class="container justify-content-center">
+
+        <ul class="navbar-nav">
+
+            <!-- Home -->
+            <li class="nav-item mx-5">
+
+                <a class="nav-link"
+                   href="{% url 'home:home' %}"
+                   aria-label="Home">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="25"
+                         height="25"
+                         fill="currentColor"
+                         viewBox="0 0 16 16"
+                         aria-hidden="true">
+
+                        <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/>
+
+                        <path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/>
+
+                    </svg>
+
+                </a>
+
+            </li>
+
+
+            <!-- Cart -->
+            <li class="nav-item mx-5">
+
+                <a class="nav-link fw-bold"
+                   href="{% url 'orders:cart' %}"
+                   aria-label="Shopping cart">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="30"
+                         height="30"
+                         fill="currentColor"
+                         viewBox="0 0 16 16"
+                         aria-hidden="true">
+
+                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+
+                    </svg>
+
+                    <span class="badge bg-danger">
+                        {{ cart|length }}
+                    </span>
+
+                </a>
+
+            </li>
+
+
+            <!-- Coupons -->
+            <li class="nav-item mx-5">
+
+                <a class="nav-link"
+                   href="{% url 'orders:coupons' %}"
+                   aria-label="Coupons">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="25"
+                         height="25"
+                         fill="currentColor"
+                         viewBox="0 0 16 16"
+                         aria-hidden="true">
+
+                        <path d="M2 2a1 1 0 0 1 1-1h4.586a1 1 0 0 1 .707.293l7 7a1 1 0 0 1 0 1.414l-4.586 4.586a1 1 0 0 1-1.414 0l-7-7A1 1 0 0 1 2 6.586zm3.5 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/>
+
+                        <path d="M1.293 7.793A1 1 0 0 1 1 7.086V2a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l.043-.043z"/>
+
+                    </svg>
+
+                </a>
+
+            </li>
+
+        </ul>
+    </div>
+</nav>
+
+
+<footer class="bg-primary" aria-label="Footer">
+
+    <div class="py-5 text-white">
+
+        <div class="container">
+
+            <div class="row">
+
+                <!-- Authorization -->
+                <div class="col-lg-3">
+
+                    <h3 class="mt-3 border-start border-5 ps-5">
+                        Authorization
+                    </h3>
+
+                    <p class="text-white text-start">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing
+                        elit. Alias cum, facilis id mollitia neque nisi non
+                        nostrum numquam pariatur, possimus sequi sunt tenetur
+                        voluptate voluptatibus voluptatum.
+                    </p>
+
+                    <ul class="list-unstyled mt-5">
+
+                        <li>
+                            <a class="text-decoration-none text-white"
+                               href="{% url 'accounts:register' %}">
+                                Register
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="text-decoration-none text-white"
+                               href="{% url 'accounts:login' %}">
+                                Login
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="text-decoration-none text-white"
+                               href="{% url 'accounts:logout' %}">
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="col-lg-3">
+
+                    <h3 class="mt-3 border-start border-5 ps-5">
+                        Description
+                    </h3>
+
+                    <p class="text-white text-start">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing
+                        elit. Consectetur, debitis ipsa? Delectus maiores
+                        nobis quas quis veniam!
+                    </p>
+
+                </div>
+
+
+                <!-- Pricing -->
+                <div class="col-lg-3">
+
+                    <h3 class="mt-3 border-start border-5 ps-5">
+                        Pricing
+                    </h3>
+
+                    <p class="text-white text-start">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing
+                        elit. Cumque inventore itaque laborum quam vitae?
+                        Accusamus aut cupiditate dolor eius illo laudantium
+                        maiores provident quos rem repudiandae sapiente.
+                    </p>
+
+                </div>
+
+
+                <!-- Pages -->
+                <div class="col-lg-3">
+
+                    <h3 class="mt-3 border-start border-5 ps-5">
+                        Pages
+                    </h3>
+
+                    <p class="text-white text-start">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing
+                        elit. Debitis hic nam repellat totam unde.
+                    </p>
+
+                    <ul class="list-unstyled mt-5">
+
+                        <li>
+                            <a class="text-decoration-none text-white"
+                               href="{% url 'home:home' %}">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="text-decoration-none text-white"
+                               href="{% url 'orders:cart' %}">
+                                Cart
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="text-decoration-none text-white"
+                               href="{% url 'orders:coupons' %}">
+                                Coupons
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+

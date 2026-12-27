@@ -1,0 +1,90 @@
+{% load static %}
+
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-sm navbar-dark bg-primary"
+     aria-label="Main navigation">
+
+    <div class="container">
+
+        <a class="navbar-brand"
+           href="{% url 'home:home' %}"
+           aria-label="Shop home">
+
+            <img
+                    src="{% static 'icons/favicon.ico' %}"
+                    alt=""
+                    width="32"
+                    height="32"
+            >
+        </a>
+
+        <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapsibleNavId"
+                aria-controls="collapsibleNavId"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="collapsibleNavId">
+
+            <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+
+                {% if request.user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% url 'accounts:logout' %}">
+                            Logout
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% url 'accounts:register' %}">
+                            Register
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% url 'accounts:login' %}">
+                            Login
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+            <form class="d-flex my-2 my-lg-0"
+                  role="search"
+                  action="{% url 'home:search' %}"
+                  method="get">
+
+                <input
+                        class="form-control me-sm-2"
+                        type="search"
+                        name="q"
+                        placeholder="Search"
+                        aria-label="Search products"
+                        value="{{ request.GET.q }}"
+                >
+
+                <button
+                        class="btn btn-outline-success my-2 my-sm-0"
+                        type="submit">
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</nav>
